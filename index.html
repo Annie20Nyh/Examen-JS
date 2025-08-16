@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Plateforme Messages & Utilisateurs</title>
+    <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+    <aside>
+        <h2>Menu</h2>
+        <button onclick="showSection('messages')">1. Voir Messages</button>
+        <button onclick="showSection('createMessage')">2. Créer Message</button>
+        <button onclick="showSection('updateMessage')">3. Modifier Message</button>
+        <button onclick="showSection('deleteMessage')">4. Supprimer Message</button>
+        <button onclick="showSection('messagesByUser')">5. Messages par Auteur</button>
+        <hr>
+        <button onclick="showSection('filterMessages')">Bonus 1. Filtrer Messages</button>
+        <button onclick="showSection('usersList')">Bonus 2. Voir Utilisateurs</button>
+        <button onclick="showSection('createUser')">Bonus 3. Créer Utilisateur</button>
+        <button onclick="showSection('updateUser')">Bonus 4. Modifier Utilisateur</button>
+        <button onclick="showSection('deleteUser')">Bonus 5. Supprimer Utilisateur</button>
+        <button onclick="showSection('profileUser')">Bonus 6. Profil Utilisateur</button>
+        <button onclick="showSection('dashboard')">Bonus 7. Tableau de Bord</button>
+        <button onclick="showSection('activityFeed')">Bonus 8. Flux d'Activité</button>
+        <button onclick="showSection('search')">Bonus 9. Recherche Unifiée</button>
+        <button onclick="showSection('userMap')">Bonus 10. Carte des Utilisateurs</button>
+        <button onclick="showSection('relations')">Bonus 11. Relations Utilisateurs-Messages</button>
+    </aside>
+
+    <main>
+        <section id="messages" class="tabSection">
+            <h2>Liste des Messages</h2>
+            <div id="messageList"></div>
+        </section>
+
+        <section id="createMessage" class="tabSection hidden">
+            <h2>Créer un Message</h2>
+            <input type="text" id="newMessageAuthor" placeholder="Nom auteur">
+            <textarea id="newMessageContent" placeholder="Votre message"></textarea>
+            <button onclick="addMessage()">Envoyer</button>
+        </section>
+
+        <section id="updateMessage" class="tabSection hidden">
+            <h2>Modifier un Message</h2>
+            <input type="number" id="editMessageId" placeholder="ID du message">
+            <textarea id="editMessageContent" placeholder="Nouveau contenu"></textarea>
+            <button onclick="updateMessage()">Modifier</button>
+        </section>
+
+        <section id="deleteMessage" class="tabSection hidden">
+            <h2>Supprimer un Message</h2>
+            <input type="number" id="deleteMessageId" placeholder="ID du message">
+            <button onclick="deleteMessage()">Supprimer</button>
+        </section>
+
+        <section id="messagesByUser" class="tabSection hidden">
+            <h2>Messages par Auteur</h2>
+            <input type="text" id="searchAuthor" placeholder="Nom de l'auteur">
+            <button onclick="findMessagesByAuthor()">Rechercher</button>
+            <div id="authorMessages"></div>
+        </section>
+
+        <!-- BONUS 1 -->
+        <section id="filterMessages" class="tabSection hidden">
+            <h2>Filtrer Messages</h2>
+            <select id="sortOrder" onchange="filterMessages()">
+                <option value="recent">Plus récents</option>
+                <option value="old">Plus anciens</option>
+            </select>
+            <div id="filteredMessages"></div>
+        </section>
+
+        <!-- BONUS 2 -->
+        <section id="usersList" class="tabSection hidden">
+            <h2>Liste des Utilisateurs</h2>
+            <div id="userList"></div>
+        </section>
+
+        <!-- BONUS 3 -->
+        <section id="createUser" class="tabSection hidden">
+            <h2>Créer un Utilisateur</h2>
+            <input type="text" id="newUserName" placeholder="Nom complet">
+            <input type="text" id="newUserUsername" placeholder="Username">
+            <input type="email" id="newUserEmail" placeholder="Email">
+            <button onclick="addUser()">Créer</button>
+        </section>
+
+        <!-- BONUS 4 -->
+        <section id="updateUser" class="tabSection hidden">
+            <h2>Modifier Utilisateur</h2>
+            <input type="number" id="editUserId" placeholder="ID utilisateur">
+            <input type="text" id="editUserName" placeholder="Nom complet">
+            <input type="text" id="editUserUsername" placeholder="Username">
+            <input type="email" id="editUserEmail" placeholder="Email">
+            <button onclick="updateUser()">Modifier</button>
+        </section>
+
+        <!-- BONUS 5 -->
+        <section id="deleteUser" class="tabSection hidden">
+            <h2>Supprimer Utilisateur</h2>
+            <input type="number" id="deleteUserId" placeholder="ID utilisateur">
+            <button onclick="deleteUser()">Supprimer</button>
+        </section>
+
+        <!-- BONUS 6 -->
+        <section id="profileUser" class="tabSection hidden">
+            <h2>Profil Utilisateur</h2>
+            <input type="number" id="profileUserId" placeholder="ID utilisateur">
+            <button onclick="showUserProfile()">Voir Profil</button>
+            <div id="profileContent"></div>
+        </section>
+
+        <!-- BONUS 7 -->
+        <section id="dashboard" class="tabSection hidden">
+            <h2>Tableau de Bord</h2>
+            <div id="dashboardContent"></div>
+        </section>
+
+        <!-- BONUS 8 -->
+        <section id="activityFeed" class="tabSection hidden">
+            <h2>Flux d'Activité</h2>
+            <div id="activityContent"></div>
+        </section>
+
+        <!-- BONUS 9 -->
+        <section id="search" class="tabSection hidden">
+            <h2>Recherche Unifiée</h2>
+            <input type="text" id="searchQuery" placeholder="Rechercher...">
+            <button onclick="searchAll()">Rechercher</button>
+            <div id="searchResults"></div>
+        </section>
+
+        <!-- BONUS 10 -->
+        <section id="userMap" class="tabSection hidden">
+            <h2>Carte des Utilisateurs</h2>
+            <div id="mapContent"></div>
+        </section>
+
+        <!-- BONUS 11 -->
+        <section id="relations" class="tabSection hidden">
+            <h2>Relations Utilisateurs-Messages</h2>
+            <div id="relationsContent"></div>
+        </section>
+    </main>
+
+    <script src="./fonction.js"></script>
+</body>
+</html>
